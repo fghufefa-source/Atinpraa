@@ -1,0 +1,93 @@
+-- LocalScript : สวยๆ เมนู Build A Bank
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+if PlayerGui:FindFirstChild("BankGameMenu") then
+    PlayerGui.BankGameMenu:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "BankGameMenu"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = PlayerGui
+
+-- Frame หลัก มุมโค้ง
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 260, 0, 350)
+MainFrame.Position = UDim2.new(0.02, 0, 0.02, 0)
+MainFrame.BackgroundColor3 = Color3.fromRGB(22,22,22)
+MainFrame.CornerRadius = UDim.new(0,14)
+MainFrame.Parent = ScreenGui
+
+-- เงา
+local Shadow = Instance.new("ImageLabel")
+Shadow.Name = "Shadow"
+Shadow.Size = UDim2.new(1,25,1,25)
+Shadow.Position = UDim2.new(0,-12,0,-12)
+Shadow.BackgroundTransparency = 1
+Shadow.Image = "rbxassetid://1316045217"
+Shadow.ImageColor3 = Color3.new(0,0,0)
+Shadow.ImageTransparency = 0.6
+Shadow.ScaleType = Enum.ScaleType.Stretch
+Shadow.Parent = MainFrame
+
+-- แถบหัวเมนู
+local TopBar = Instance.new("Frame")
+TopBar.Name = "TopBar"
+TopBar.Size = UDim2.new(1,0,0,50)
+TopBar.BackgroundColor3 = Color3.fromRGB(40,40,40)
+TopBar.CornerRadius = UDim.new(0,14)
+TopBar.Parent = MainFrame
+
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Size = UDim2.new(1,0,1,0)
+Title.BackgroundTransparency = 1
+Title.TextColor3 = Color3.new(1,1,1)
+Title.Font = Enum.Font.GothamBold
+Title.TextScaled = true
+Title.Text = "🏦 BUILD A BANK"
+Title.Parent = TopBar
+
+local yPos = 65
+
+local function MakeMenuButton(buttonText)
+    local BtnFrame = Instance.new("Frame")
+    BtnFrame.Size = UDim2.new(0.9,0,0,42)
+    BtnFrame.Position = UDim2.new(0.05,0,0,yPos)
+    BtnFrame.BackgroundColor3 = Color3.fromRGB(35,35,35)
+    BtnFrame.CornerRadius = UDim.new(0,10)
+    BtnFrame.Parent = MainFrame
+
+    local BtnShadow = Instance.new("ImageLabel")
+    BtnShadow.Size = UDim2.new(1,12,1,12)
+    BtnShadow.Position = UDim2.new(0,-6,0,-6)
+    BtnShadow.BackgroundTransparency = 1
+    BtnShadow.Image = "rbxassetid://1316045217"
+    BtnShadow.ImageColor3 = Color3.new(0,0,0)
+    BtnShadow.ImageTransparency = 0.55
+    BtnShadow.ScaleType = Enum.ScaleType.Stretch
+    BtnShadow.Parent = BtnFrame
+
+    local Button = Instance.new("TextButton")
+    Button.Size = UDim2.new(1,0,1,0)
+    Button.BackgroundTransparency = 1
+    Button.TextColor3 = Color3.new(1,1,1)
+    Button.Font = Enum.Font.GothamSemibold
+    Button.TextScaled = true
+    Button.Text = buttonText
+    Button.Parent = BtnFrame
+
+    yPos += 52
+end
+
+MakeMenuButton("📦 ร้านค้าวางสิ่งปลูกสร้าง")
+MakeMenuButton("⬆️ อัปเกรดธนาคาร")
+MakeMenuButton("💰 ดูยอดเงินของคุณ")
+MakeMenuButton("👷 จ้างพนักงาน")
+MakeMenuButton("🚛 ภารกิจรถขนเงิน")
+MakeMenuButton("🚨 ดูสถานะเหตุฉุกเฉิน")
+
+print("✅ เมนูสวยๆ โหลดเรียบร้อยแล้ว!!")
